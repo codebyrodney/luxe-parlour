@@ -35,53 +35,118 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
 
 /* ===== NAVBAR ===== */
+/* ===== LUXURY NAVBAR UPGRADE ===== */
 .navbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.2rem 5%;
-  background: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1rem 7%;
+  background: rgba(14, 13, 11, 0.25);
+  backdrop-filter: blur(10px);
+
   transition: all 0.4s ease;
 }
+
+/* SCROLLED STATE */
 .navbar.scrolled {
-  background: rgba(14, 13, 11, 0.95);
-  backdrop-filter: blur(12px);
-  padding: 0.8rem 5%;
-  box-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  background: rgba(14, 13, 11, 0.92);
+  backdrop-filter: blur(14px);
+  padding: 0.8rem 7%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
 }
+
+/* LOGO */
 .nav-logo {
   font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--white);
+  font-size: 1.4rem;
   letter-spacing: 3px;
+  color: var(--white);
 }
-.nav-logo span { color: var(--gold); }
+
+.nav-logo span {
+  color: var(--gold);
+}
+
+/* CENTER LINKS (luxury feel) */
 .nav-links {
-  display: flex; gap: 2.5rem; list-style: none;
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
 }
+
 .nav-links a {
-  color: rgba(255,255,255,0.85);
+  position: relative;
+  color: rgba(255,255,255,0.8);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  transition: color 0.3s;
+  transition: color 0.3s ease;
 }
-.nav-links a:hover { color: var(--gold); }
+
+/* elegant underline animation */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* BOOK BUTTON (softer luxury feel) */
 .btn-book {
+  margin-left: 2rem;
+  padding: 0.5rem 1.3rem;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+
+  transition: all 0.3s ease;
+}
+
+.btn-book:hover {
   background: var(--gold);
   color: var(--dark);
-  padding: 0.55rem 1.4rem;
-  font-size: 0.75rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-decoration: none;
-  font-weight: 500;
-  transition: all 0.3s;
+  transform: translateY(-2px);
 }
-.btn-book:hover { background: var(--gold-light); }
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
-.hamburger span { width: 25px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background: var(--white);
+  transition: 0.3s;
+}
 
 /* ===== HERO ===== */
 
@@ -90,6 +155,7 @@ body {
     url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80');
   background-size: cover;
   background-position: center;
+  padding-top: 120px;
 }
 
 .hero::before {
@@ -126,14 +192,22 @@ body {
 }
 .hero-content h1 {
   font-family: var(--serif);
-  font-size: clamp(3rem, 8vw, 6.5rem);
-  font-weight: 300;
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: 1px;
   color: var(--white);
-  line-height: 1.05;
+  line-height: 1.15;
   margin-bottom: 1.5rem;
   opacity: 0;
   animation: fadeUp 0.8s ease 0.4s forwards;
 }
+
+.highlight {
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
 .hero-content h1 em {
   color: var(--gold);
   font-style: italic;
